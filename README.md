@@ -20,3 +20,18 @@ cmake ..
 make
 sudo make install
 ```
+
+## Python binding
+
+`python/SpecialDrive.py` is the ctypes binding for this library
+(moved here from the CaptureAPI repo, where it lived under `Python/`).
+It loads `libSpecialDrive` `.dll`/`.so`/`.dylib` by filename from the
+current directory (or loader path):
+
+```python
+import sys
+sys.path.insert(0, "python")  # directory containing SpecialDrive.py
+from SpecialDrive import LibSpecialDrive
+
+drv = LibSpecialDrive()  # raises RuntimeError if the handle cannot be created
+```
